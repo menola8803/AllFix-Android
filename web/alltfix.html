@@ -224,6 +224,17 @@ a{color:var(--green)}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rot{to{transform:rotate(360deg)}}
+.swish{width:46px;height:30px;border-radius:6px;background:#f2fbf7;border:1px solid #cfeadd;color:#0b5c41;display:grid;place-items:center;font-family:var(--body);font-weight:800;font-size:11px;flex:none}
+.ptabs{grid-template-columns:repeat(3,1fr)!important}
+.ptab{padding:10px 8px!important;gap:6px!important;flex-direction:column;align-items:center!important;font-size:13px!important}
+.ptab span:not(.visa):not(.klarna):not(.swish){text-align:center!important}
+.ptab > .ico{display:none}
+.swinfo{background:#f2fbf7!important;border-color:#cfeadd!important}
+.btn.swbtn,.kbtn.swbtn{background:#0b5c41}
+.swhead{background:#e6f6ef!important}
+.swhead .kword{color:#0b5c41}
+.swrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f2;font-size:14.5px}
+.swrow span{color:#5c5866}
 .klarna{width:46px;height:30px;border-radius:6px;background:#ffb3c7;color:#0b051d;display:grid;place-items:center;font-family:var(--body);font-weight:800;font-size:11.5px;letter-spacing:-.01em;flex:none}
 .visa{width:46px;height:30px;border-radius:6px;background:var(--visa);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-style:italic;font-size:12px;letter-spacing:.04em;flex:none}
 .addcard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px dashed #b8c6c2;border-radius:14px;padding:14px;margin-bottom:8px}
@@ -444,7 +455,7 @@ const STR = {
     services:'Tjänster', lastReview:'Senaste omdöme', review:'Kom i tid, förklarade allt och lämnade rent efter sig. Bokar gärna igen.',
     bookNow:'Boka nu', message:'Meddelande', replies:'Svarar vanligtvis inom 15 min', book:'Boka', googleMaps:'Google Maps',
     booking:'Bokning', service:'Tjänst', pickDay:'Välj dag', pickTime:'Välj tid', address:'Adress', addrPh:'Gatuadress, ort',
-    payment:'Betalning', onlyVisa:'Vi tar emot VISA-kort och Klarna. Andra kort fungerar inte.', klarnaSub:'Betala direkt, om 30 dagar eller dela upp', klarnaPay:'Klarna', s_klarnaNote:'Klarna väljer du när du bokar. Inget behöver sparas i förväg.', addVisa:'Lägg till VISA-kort', cardNo:'Kortnummer', exp:'MM/ÅÅ', cvc:'CVC',
+    payment:'Betalning', onlyVisa:'Vi tar emot VISA-kort, Swish och Klarna. Andra kort fungerar inte.', sh_swish:'Swish', sw_info:'Du godkänner betalningen i Swish-appen med BankID.', sw_go:'Öppna Swish', sw_title:'Godkänn betalning', sw_to:'Till', sw_msg:'Meddelande', sw_ok:'Godkänn med BankID', sw_cancel:'Avbryt', sw_demo:'Simulerad Swish-sida (demo)', sw_wait:'Väntar på godkännande i Swish…', klarnaSub:'Betala direkt, om 30 dagar eller dela upp', klarnaPay:'Klarna', s_klarnaNote:'Klarna väljer du när du bokar. Inget behöver sparas i förväg.', addVisa:'Lägg till VISA-kort', cardNo:'Kortnummer', exp:'MM/ÅÅ', cvc:'CVC',
     saveCard:'Spara kort', cancel:'Avbryt', cardHint:'Demo: inga kortuppgifter skickas eller sparas, bara de fyra sista siffrorna. Testa med 4242 4242 4242 4242.',
     errVisa:'Endast VISA-kort fungerar. Ett VISA-nummer börjar på 4.', errNo:'Kontrollera kortnumret. Det ska vara 16 siffror.', errExp:'Ange giltigt utgångsdatum som MM/ÅÅ.', errCvc:'CVC är de 3 siffrorna på baksidan.',
     cardAdded:'VISA-kortet är tillagt', expires:'Går ut {e}', defaultCard:'Standardkort',
@@ -490,7 +501,7 @@ const STR = {
     services:'Services', lastReview:'Latest review', review:'Arrived on time, explained everything and left the place clean. Happy to book again.',
     bookNow:'Book now', message:'Message', replies:'Usually replies within 15 min', book:'Book', googleMaps:'Google Maps',
     booking:'Booking', service:'Service', pickDay:'Choose day', pickTime:'Choose time', address:'Address', addrPh:'Street address, city',
-    payment:'Payment', onlyVisa:'We accept VISA cards and Klarna. Other cards do not work.', klarnaSub:'Pay now, in 30 days or in instalments', klarnaPay:'Klarna', s_klarnaNote:'You choose Klarna when you book. Nothing needs to be saved in advance.', addVisa:'Add VISA card', cardNo:'Card number', exp:'MM/YY', cvc:'CVC',
+    payment:'Payment', onlyVisa:'We accept VISA cards, Swish and Klarna. Other cards do not work.', sh_swish:'Swish', sw_info:'You approve the payment in the Swish app with BankID.', sw_go:'Open Swish', sw_title:'Approve payment', sw_to:'To', sw_msg:'Message', sw_ok:'Approve with BankID', sw_cancel:'Cancel', sw_demo:'Simulated Swish page (demo)', sw_wait:'Waiting for approval in Swish…', klarnaSub:'Pay now, in 30 days or in instalments', klarnaPay:'Klarna', s_klarnaNote:'You choose Klarna when you book. Nothing needs to be saved in advance.', addVisa:'Add VISA card', cardNo:'Card number', exp:'MM/YY', cvc:'CVC',
     saveCard:'Save card', cancel:'Cancel', cardHint:'Demo: no card details are sent or stored, only the last four digits. Try 4242 4242 4242 4242.',
     errVisa:'Only VISA cards work. A VISA number starts with 4.', errNo:'Check the card number. It should be 16 digits.', errExp:'Enter a valid expiry date as MM/YY.', errCvc:'The CVC is the 3 digits on the back.',
     cardAdded:'VISA card added', expires:'Expires {e}', defaultCard:'Default card',
@@ -525,7 +536,8 @@ const STR = {
 };
 const TERMS = {
   sv:[
-    ['Betalsätt','Du kan betala med VISA-kort (debit eller kredit) eller med Klarna. Andra kort och betalsätt tas inte emot. VISA-kortet kan sparas i appen för snabbare bokning.'],
+    ['Betalsätt','Du kan betala med VISA-kort (debit eller kredit), Swish eller Klarna. Andra kort och betalsätt tas inte emot. VISA-kortet kan sparas i appen för snabbare bokning.'],
+    ['Swish','Väljer du Swish godkänner du betalningen i Swish-appen med BankID. Beloppet dras direkt från ditt bankkonto och återbetalas till samma konto om du avbokar i tid.'],
     ['Klarna','Väljer du Klarna slutför du betalningen hos Klarna och väljer där om du betalar direkt, om 30 dagar eller delar upp betalningen. Klarnas villkor gäller för det alternativ du väljer, och Klarna kan göra en kreditprövning.'],
     ['När du debiteras','Du betalar när du bokar. Pengarna hålls av vår betalpartner Stripe och betalas ut till utföraren först när jobbet är klart och godkänt. Avbokar du i tid får du tillbaka hela beloppet.'],
     ['Priser och avgifter','Priset visas innan du bokar och är fast för den valda tjänsten. Alla priser är inklusive moms. Du som kund betalar inga avgifter till AlltFix utöver tjänstens pris. Tillkommer extra arbete eller material måste du godkänna det i appen först.'],
@@ -535,7 +547,8 @@ const TERMS = {
     ['Kvitton','Kvitto skickas till din e-post när betalningen är genomförd och finns alltid under Profil → Kvitton.'],
   ],
   en:[
-    ['Payment method','You can pay by VISA card (debit or credit) or with Klarna. Other cards and payment methods are not accepted. You can save your VISA card in the app for faster booking.'],
+    ['Payment method','You can pay by VISA card (debit or credit), Swish or Klarna. Other cards and payment methods are not accepted. You can save your VISA card in the app for faster booking.'],
+    ['Swish','If you choose Swish, you approve the payment in the Swish app with BankID. The amount is taken directly from your bank account and refunded to the same account if you cancel in time.'],
     ['Klarna','If you choose Klarna, you complete the payment with Klarna and choose there whether to pay now, in 30 days or in instalments. Klarna’s terms apply to the option you choose, and Klarna may run a credit check.'],
     ['When you are charged','You pay when you book. The money is held by our payment partner Stripe and paid out to the provider only when the job is done and approved. If you cancel in time, you get the full amount back.'],
     ['Prices and fees','The price is shown before you book and is fixed for the selected service. All prices include VAT. As a customer you pay no fees to AlltFix on top of the service price. Any extra work or materials must be approved by you in the app first.'],
@@ -713,7 +726,7 @@ const topPlain = title => `<header class="top"><span></span><h1>${esc(title)}</h
 const tile = c => `<span class="tile" style="background:${c.c}">${ic(c.icon)}</span>`;
 const starTxt = p => `<span class="stars">${ic('star')}${num1(p.r)}</span> (${p.n})`;
 const KOPT = {now:'k_now', d30:'k_30', p3:'k_3'};
-const payTxt = b => b.pay === 'klarna' ? (b.kopt ? `Klarna · ${t(KOPT[b.kopt]).replace(/ \(.*$/,'')}` : 'Klarna') : `VISA •••• ${b.card}`;
+const payTxt = b => b.pay === 'swish' ? 'Swish' : b.pay === 'klarna' ? (b.kopt ? `Klarna · ${t(KOPT[b.kopt]).replace(/ \(.*$/,'')}` : 'Klarna') : `VISA •••• ${b.card}`;
 const visaRow = (c, on, act, id) => `<button class="pay ${on?'on':''}" ${act?`data-act="${act}" data-id="${id}"`:''}><span class="visa">VISA</span><span class="txt"><b>VISA •••• ${c.last4}</b><small>${t('expires',{e:c.exp})}</small></span>${act?'<span class="radio"></span>':''}</button>`;
 
 /* ---------- screens ---------- */
@@ -821,7 +834,7 @@ const screens = {
       <div class="lbl">${t('address')}</div>
       <label class="field">${ic('pin')}<input id="addr" value="${esc(d.addr)}" placeholder="${t('addrPh')}" autocomplete="street-address"></label>
       <div class="lbl">${t('payment')}</div>
-      <div class="paylogos"><span class="visa">VISA</span><span class="klarna">Klarna.</span><small>${t('onlyVisa')}</small></div>
+      <div class="paylogos"><span class="visa">VISA</span><span class="swish">Swish</span><span class="klarna">Klarna.</span><small>${t('onlyVisa')}</small></div>
       <button class="check ${d.terms?'on':''}" data-act="terms"><span class="box">${ic('check')}</span><span>${t('acceptTerms')}</span></button>
       <div class="totals">
         <div><span>${tr(svc[0])}</span><span>${kr(svc[1])}</span></div>
@@ -899,6 +912,7 @@ const screens = {
         ${S.cards.length ? S.cards.map((cd,i)=>`<div class="pay" style="margin:0 0 8px"><span class="visa">VISA</span><span class="txt"><b>VISA •••• ${cd.last4}</b><small>${t('expires',{e:cd.exp})}${i===0?' · '+t('defaultCard'):''}</small></span><button class="chip" data-act="rmcard" data-id="${i}">${t('remove')}</button></div>`).join('') : `<p class="note" style="margin:6px 0 10px">${t('s_noCards')}</p>`}
         ${S.cardForm ? cardForm(S.cardForm) : `<button class="linkbtn" data-act="addcard" style="padding:6px 4px">${ic('plus')}${t('addVisa')}</button>`}
         <div class="note" style="justify-content:flex-start">${ic('card')}${t('onlyVisa')}</div>
+        <div class="pay" style="margin:8px 0 0"><span class="swish">Swish</span><span class="txt"><b>Swish</b><small>${t('s_klarnaNote').replace('Klarna','Swish')}</small></span></div>
         <div class="pay" style="margin:8px 0 0"><span class="klarna">Klarna.</span><span class="txt"><b>${t('klarnaPay')}</b><small>${t('s_klarnaNote')}</small></span></div>
         <button class="row" data-act="go" data-id="terms" style="margin-top:6px"><span class="txt"><b style="font-size:14.5px">${t('m_terms')}</b></span>${ic('right','chev')}</button>
       </div>
@@ -950,8 +964,18 @@ function sheetHtml(){
         <button class="klink" data-act="klarnaback">${t('k_cancel')}</button>
       </div></div>`;
   }
+  if (sh.step === 'swish') return `<div class="kpage swpage" role="dialog" aria-label="Swish">
+      <div class="khead swhead"><span class="kword">Swish</span><span class="kdemo">${t('sw_demo')}</span></div>
+      <div class="kbody">
+        <h3 style="margin-top:0">${t('sw_title')}</h3>
+        <div class="swrow"><span>${t('sw_to')}</span><b>AlltFix</b></div>
+        <div class="swrow"><span>${t('sw_msg')}</span><b>${esc(tr(svc[0]))}</b></div>
+        <div class="kamount" style="margin:8px 0">${kr(sum)}</div>
+        <button class="kbtn swbtn" data-act="swishok">${t('sw_ok')}</button>
+        <button class="klink" data-act="klarnaback">${t('sw_cancel')}</button>
+      </div></div>`;
   if (sh.step === 'processing' || sh.step === 'ok') return `<div class="sheetwrap"><div class="sheet center">
-      ${sh.step==='ok' ? `<div class="ring">${ic('check')}</div><h3>${t('sh_ok')}</h3>` : `<div class="spin" aria-hidden="true"></div><h3>${t('sh_processing')}</h3>`}
+      ${sh.step==='ok' ? `<div class="ring">${ic('check')}</div><h3>${t('sh_ok')}</h3>` : `<div class="spin" aria-hidden="true"></div><h3>${sh.tab==='swish' ? t('sw_wait') : t('sh_processing')}</h3>`}
     </div></div>`;
   const tabCard = sh.tab === 'card';
   const canPay = !tabCard || (S.cards.length && !S.cardForm);
@@ -959,12 +983,16 @@ function sheetHtml(){
     <div class="shead"><h3>${t('sh_title',{sum:kr(sum)})}</h3><span class="testpill">${t('sh_test')}</span><button class="x" data-act="sheetclose" aria-label="${t('sh_close')}">${ic('x')}</button></div>
     <div class="ptabs">
       <button class="ptab ${tabCard?'on':''}" data-act="ptab" data-id="card">${ic('card')}<span>${t('sh_card')}</span><span class="visa sm">VISA</span></button>
-      <button class="ptab ${!tabCard?'on':''}" data-act="ptab" data-id="klarna"><span class="klarna sm">Klarna.</span><span>${t('sh_klarna')}</span></button>
+      <button class="ptab ${sh.tab==='swish'?'on':''}" data-act="ptab" data-id="swish"><span class="swish sm">Swish</span><span>${t('sh_swish')}</span></button>
+      <button class="ptab ${sh.tab==='klarna'?'on':''}" data-act="ptab" data-id="klarna"><span class="klarna sm">Klarna.</span><span>${t('sh_klarna')}</span></button>
     </div>
     ${tabCard ? `
       ${S.cards.map((cd,i)=>visaRow(cd, i===d.card, 'paycard', i)).join('')}
       ${S.cardForm ? cardForm(S.cardForm) : `<button class="linkbtn" data-act="addcard" style="margin:2px 0 6px">${ic('plus')}${t('addVisa')}</button>`}
       <button class="btn block" data-act="sheetpay" ${canPay?'':'disabled'}>${ic('lock')}${S.cards.length ? t('sh_pay',{sum:kr(sum)}) : t('sh_addFirst')}</button>
+    ` : sh.tab === 'swish' ? `
+      <div class="kinfo swinfo"><span class="swish">Swish</span><p>${t('sw_info')}</p></div>
+      <button class="btn block swbtn" data-act="swishgo">${t('sw_go')}</button>
     ` : `
       <div class="kinfo"><span class="klarna">Klarna.</span><p>${t('sh_kInfo')}</p><small>${t('klarnaSub')}</small></div>
       <button class="btn block kgo" data-act="klarnago">${t('sh_kGo')}</button>
@@ -977,7 +1005,7 @@ function finishPayment(){
   const d = S.draft, p = prov(d.pid), svc = services(p)[d.svc], sh = S.sheet;
   const cd = S.cards[d.card] || S.cards[0];
   const b = {id:'b'+Date.now().toString(36), cat:p.cat, title:svc[0], who:p.name, date:iso(dayOffset(d.day)), time:d.time, price:svc[1], status:'ok',
-    pay: sh.tab === 'klarna' ? 'klarna' : 'card', kopt: sh.tab === 'klarna' ? sh.kopt : null, card: sh.tab === 'card' && cd ? cd.last4 : null};
+    pay: sh.tab, kopt: sh.tab === 'klarna' ? sh.kopt : null, card: sh.tab === 'card' && cd ? cd.last4 : null};
   sh.step = 'processing'; render();
   setTimeout(() => { if (!S.sheet) return; S.sheet.step = 'ok'; render();
     setTimeout(() => { S.sheet = null; S.bookings.unshift(b); save(); S.stack = [{s:S.tab}]; go('done', {bid:b.id}); }, 700);
@@ -1147,6 +1175,8 @@ document.addEventListener('click', e => {
     case 'klarnago': S.sheet.step = 'klarna'; render(); break;
     case 'kopt': S.sheet.kopt = id; render(); break;
     case 'klarnaok': finishPayment(); break;
+    case 'swishgo': S.sheet.step = 'swish'; render(); break;
+    case 'swishok': finishPayment(); break;
     case 'klarnaback': S.sheet.step = 'choose'; render(); break;
     case 'terms': {
       if (e.target.closest('u')) { go('terms'); break; }
