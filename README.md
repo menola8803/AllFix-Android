@@ -56,3 +56,13 @@ Kartan i appen visar **OpenStreetMap**. OpenStreetMap är ingen app och behöver
 - Trycker man på en nål och väljer **Google Maps** öppnas platsen i Google Maps-appen om den finns, annars i webbläsaren. Google Maps behöver alltså inte heller installeras.
 - Tekniskt: kartan ritas med Leaflet (ingår i appen) och kartbilder från OpenStreetMaps egen kartserver (tile.openstreetmap.org). Ingen API-nyckel behövs.
 - En separat OpenStreetMap-app på mobilen (t.ex. OsmAnd) används inte av AlltFix och behöver inte vara installerad.
+
+## Android och iOS
+- **Android:** det här repot (menola8803/AllFix-Android) är huvudrepot. All appkod ändras här, och varje push till `main` bygger en ny APK.
+- **iOS:** karimbah342-create/AllFix bygger iPhone-appen från samma kod. Hämta de senaste ändringarna dit med:
+
+```
+git remote add android https://github.com/menola8803/AllFix-Android.git   # bara första gången
+git pull android main
+git push
+```
