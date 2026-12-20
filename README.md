@@ -57,12 +57,12 @@ Kartan i appen visar **OpenStreetMap**. OpenStreetMap är ingen app och behöver
 - Tekniskt: kartan ritas med Leaflet (ingår i appen) och kartbilder från OpenStreetMaps egen kartserver (tile.openstreetmap.org). Ingen API-nyckel behövs.
 - En separat OpenStreetMap-app på mobilen (t.ex. OsmAnd) används inte av AlltFix och behöver inte vara installerad.
 
-## Android och iOS
-- **Android:** det här repot (menola8803/AllFix-Android) är huvudrepot. All appkod ändras här, och varje push till `main` bygger en ny APK.
-- **iOS:** karimbah342-create/AllFix bygger iPhone-appen från samma kod. Hämta de senaste ändringarna dit med:
+## Android och iOS i samma repo
+Båda apparna byggs från samma kod och samma gränssnitt (`web/alltfix.html`) i det här repot.
 
-```
-git remote add android https://github.com/menola8803/AllFix-Android.git   # bara första gången
-git pull android main
-git push
-```
+- **Android:** byggs automatiskt vid varje push till `main` och läggs under Releases som `allfix.apk`.
+- **iOS:** startas manuellt under **Actions → Bygg iOS-app → Run workflow**.
+  - `simulator`: kräver inget Apple-konto, ger en app för iPhone-simulatorn på Mac.
+  - `testflight`: kräver Apple Developer-konto (99 USD/år). Apple-uppgifterna läggs in i EAS en gång med `npx eas-cli credentials`.
+  - Båda kräver hemligheten **EXPO_TOKEN** (skapas på expo.dev under Access tokens, läggs in under Settings → Secrets and variables → Actions).
+  - Bygget körs hos Expo. Följ det och ladda ner resultatet på expo.dev under projektet → Builds.

@@ -1,0 +1,60 @@
+name: Bygg iOS-app
+
+# Bygger iPhone-appen från samma kod som Android-appen, via Expo EAS.
+# Startas manuellt: fliken Actions → "Bygg iOS-app" → Run workflow.
+#
+# Kräver hemligheten EXPO_TOKEN (Settings → Secrets and variables → Actions).
+# - simulator: kräver inget Apple-konto. Ger en app för iPhone-simulatorn på Mac.
+# - testflight: kräver Apple Developer-konto (99 USD/år) och att Apple-uppgifterna
+#   har lagts in i EAS en gång med `npx eas-cli credentials`.
+on:
+  workflow_dispatch:
+    inputs:
+      typ:
+        description: 'Vilket iOS-bygge?'
+        type: choice
+        options: [simulator, testflight]
+        default: simulator
+
+jobs:
+  ios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Kontrollera EXPO_TOKEN
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Hemligheten EXPO_TOKEN saknas. Skapa en token på expo.dev (Account settings → Access tokens) och lägg in den under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - name: Expo och EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Installera paket
+        run: npm ci
+
+      - name: Bygg appens gränssnitt (web/alltfix.html)
+        run: npm run build:web
+
+      - name: Bygg för iPhone-simulatorn
+        if: inputs.typ == 'simulator'
+        run: eas build --platform ios --profile ios-sim --non-interactive --no-wait
+
+      - name: Bygg och skicka till TestFlight
+        if: inputs.typ == 'testflight'
+        run: eas build --platform ios --profile production --auto-submit --non-interactive --no-wait
