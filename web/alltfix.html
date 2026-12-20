@@ -659,7 +659,7 @@ const seedBookings = () => [
   {id:'b5', cat:'pers', title:{sv:'Frisör (standard)',en:'Hairdresser (standard)'}, who:'Salong Lugnet', date:iso(dayOffset(-14)), time:'11:00', price:595, status:'past', card:'1234'},
   {id:'b6', cat:'dig', title:{sv:'Datorhjälp (standard)',en:'Computer help (standard)'}, who:'DatorDoktorn', date:iso(dayOffset(-30)), time:'18:00', price:495, status:'past', card:'1234'},
 ];
-const APP = {version:'@APP_VERSION@', build:parseInt('@APP_BUILD@', 10) || 0, repo:'menola8803/AllFix'};
+const APP = {version:'@APP_VERSION@', build:parseInt('@APP_BUILD@', 10) || 0, repo:'menola8803/AllFix-Android'};
 const DEFAULT_SET = {push:true, email:true, sms:false, share:true, city:'kista', autoUpd:true};
 const S = {
   bookings: store.get('bookings', null) || seedBookings(),
